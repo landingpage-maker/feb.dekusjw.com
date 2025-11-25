@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FEBET - Đăng Nhập</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+    rel="stylesheet" />
+  <style>
+    body {
+      background-image: url("https://dkfebetvipblog.surge.sh/main-bg.jpg");
+      background-size: cover;
+      background-position: center;
+      min-height: 100vh;
+    }
+
+    /* Slider styles */
+    .banner-slider {
+      display: none;
+    }
+
+    @media (max-width: 767px) {
+      .banner-slider {
+        display: block;
+      }
+
+      .banner-slide {
+        display: none;
+        width: 100%;
+        animation: fadeIn 0.5s;
+      }
+
+      .banner-slide.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+
+        to {
+          opacity: 1;
+        }
+      }
+    }
+  </style>
+</head>
+
+<body class="flex items-center justify-center min-h-screen">
+  <div class="flex flex-col items-center w-full">
+    <!-- Layout responsive -->
+    <div class="flex flex-col md:grid md:grid-cols-3 gap-4 items-center w-full mb-6 px-4 max-w-7xl">
+      <!-- Cột 1: Banner trái (chỉ hiện trên desktop) -->
+      <div class="hidden md:flex justify-center">
+        <img src="https://dkfebetvipblog.surge.sh/left-bg.webp" alt="Banner 1"
+          class="w-full max-w-md h-[500px] object-cover rounded-lg" />
+      </div>
+
+      <!-- Cột 2: Form ở giữa -->
+      <div class="p-4 md:p-8 flex flex-col items-center w-full md:w-auto">
+        <a href="https://www.google.com/url?q=https%3A%2F%2Fdk.febetvip.blog%2F%3Fa%3D1523e85bd5d895431eafb48e70a9b917%26utm_campaign%3Dgoogleads%26utm_source%3Djang%26utm_medium%3Dsearch%26utm_term%3D%257Bkeyword%257D%26utm_content%3Dkeybrand&sa=D&sntz=1&usg=AOvVaw2MPVlEp7yU6ZWwjM-EGNB3"
+          target="_blank">
+          <img src="https://dkfebetvipblog.surge.sh/logo.webp" alt="Febet Logo" class="w-48 md:w-56 mb-4 md:mb-6" />
+        </a>
+        <!-- <img src="https://dkfebetvipblog.surge.sh/text-bg.webp" alt="Febet Logo" class="w-64 md:w-80 mb-4 md:mb-6" /> -->
+        <a href="https://www.google.com/url?q=https%3A%2F%2Fdk.febetvip.blog%2F%3Fa%3D1523e85bd5d895431eafb48e70a9b917%26utm_campaign%3Dgoogleads%26utm_source%3Djang%26utm_medium%3Dsearch%26utm_term%3D%257Bkeyword%257D%26utm_content%3Dkeybrand&sa=D&sntz=1&usg=AOvVaw2MPVlEp7yU6ZWwjM-EGNB3"
+          target="_blank" class="mb-4 w-full">
+          <img src="https://dkfebetvipblog.surge.sh/login-logout.gif" alt="" class="w-full" />
+        </a>
+
+        <!-- Thêm ảnh nhỏ trang trí bên trong form -->
+        <div class="flex flex-row justify-between w-full mt-2"></div>
+      </div>
+
+      <!-- Cột 3: Banner phải (chỉ hiện trên desktop) -->
+      <div class="hidden md:flex justify-center">
+        <img src="https://dkfebetvipblog.surge.sh/right-bg.webp" alt="Banner 2"
+          class="w-full max-w-md h-[500px] object-cover rounded-lg" />
+      </div>
+    </div>
+
+    <!-- Slider cho mobile: hai banner dưới form -->
+    <div class="banner-slider w-full max-w-md px-4 mb-6">
+      <div class="relative">
+        <!-- Slide 1: Banner trái -->
+        <div class="banner-slide active">
+          <img src="https://dkfebetvipblog.surge.sh/left-bg.webp" alt="Banner 1"
+            class="w-full h-[300px] object-cover rounded-lg" />
+        </div>
+
+        <!-- Slide 2: Banner phải -->
+        <div class="banner-slide">
+          <img src="https://dkfebetvipblog.surge.sh/right-bg.webp" alt="Banner 2"
+            class="w-full h-[300px] object-cover rounded-lg" />
+        </div>
+
+        <!-- Navigation dots -->
+        <div class="flex justify-center mt-4 space-x-2">
+          <button class="slider-dot w-3 h-3 rounded-full bg-white opacity-50 active"
+            onclick="currentSlide(1)"></button>
+          <button class="slider-dot w-3 h-3 rounded-full bg-white opacity-50"
+            onclick="currentSlide(2)"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let slideIndex = 0;
+    const slides = document.getElementsByClassName("banner-slide");
+    const dots = document.getElementsByClassName("slider-dot");
+
+    function showSlide(n) {
+      if (n > slides.length) { slideIndex = 1; }
+      if (n < 1) { slideIndex = slides.length; }
+
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].classList.remove("active");
+      }
+      for (let i = 0; i < dots.length; i++) {
+        dots[i].classList.remove("active");
+        dots[i].classList.add("opacity-50");
+      }
+
+      if (slides[slideIndex - 1]) {
+        slides[slideIndex - 1].classList.add("active");
+      }
+      if (dots[slideIndex - 1]) {
+        dots[slideIndex - 1].classList.add("active");
+        dots[slideIndex - 1].classList.remove("opacity-50");
+      }
+    }
+
+    function currentSlide(n) {
+      slideIndex = n;
+      showSlide(slideIndex);
+    }
+
+    // Auto slide
+    function autoSlide() {
+      slideIndex++;
+      if (slideIndex > slides.length) { slideIndex = 1; }
+      showSlide(slideIndex);
+    }
+
+    // Tự động chuyển slide mỗi 3 giây
+    setInterval(autoSlide, 3000);
+
+    // Khởi tạo
+    showSlide(1);
+  </script>
+</body>
+
+</html>
